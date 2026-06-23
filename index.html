@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>HeatGuide - Heat Your Food Right Every Time</title>
+    
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=400;500;600;700&family=Plus+Jakarta+Sans:wght=600;700;800&display=swap" rel="stylesheet"/>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-body-md text-on-background">
+
+    <header class="hidden md:flex justify-between items-center px-8 py-4 w-full max-w-container-max mx-auto bg-background sticky top-0 z-50 glass-nav gap-4">
+        <div class="flex items-center gap-2 cursor-pointer shrink-0" onclick="window.location.hash = 'home'">
+            <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+            <span class="font-headline-md text-headline-md font-bold text-primary">HeatGuide</span>
+        </div>
+        
+        <div class="flex-1 max-w-md mx-4 relative">
+            <div class="flex items-center bg-surface-container-low rounded-full px-4 py-1.5 border border-outline-variant/30 focus-within:border-primary focus-within:bg-surface-container-lowest transition-all">
+                <span class="material-symbols-outlined text-outline text-sm">search</span>
+                <input id="nav-search-input" class="w-full border-none focus:ring-0 bg-transparent px-2 py-1 text-sm font-body-md text-on-surface placeholder:text-outline/60" placeholder="Search food, tea, oats globally..." type="text"/>
+            </div>
+        </div>
+
+        <nav class="flex gap-6 items-center shrink-0">
+            <a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1 transition-colors" href="#home">Home</a>
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#categories">Categories</a>
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#search">Search</a>
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#favorites">Favorites</a>
+        </nav>
+        <div class="flex items-center gap-4 shrink-0">
+            <button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">account_circle</button>
+        </div>
+    </header>
+
+    <main class="w-full">
+        
+        <div id="home-view">
+            <section class="relative px-gutter pt-12 pb-20 md:pt-24 md:pb-32 overflow-hidden">
+                <div class="max-w-container-max mx-auto relative z-10">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="md:hidden flex items-center gap-2 mb-6">
+                            <span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+                            <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">HeatGuide</h1>
+                        </div>
+                        <h2 class="font-display-lg text-display-lg text-on-background mb-4 max-w-2xl leading-tight">Heat Your Food Right Every Time.</h2>
+                        <p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-lg">The ultimate companion for reheating leftovers and cooking essentials perfectly with precision.</p>
+                        
+                        <div class="w-full max-w-2xl relative mb-8">
+                            <div class="flex items-center bg-surface-container-lowest rounded-full p-2 shadow-lg border border-outline-variant/30">
+                                <span class="material-symbols-outlined ml-4 text-primary">search</span>
+                                <input id="home-search-input" class="w-full border-none focus:ring-0 bg-transparent px-4 py-3 font-body-md text-on-surface placeholder:text-outline" placeholder="Search for jollof rice, chicken, tea, oat..." type="text"/>
+                                <button id="home-search-btn" class="bg-primary text-on-primary px-6 py-3 rounded-full font-label-md transition-transform active:scale-95">Find Guide</button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-surface-container-low p-1.5 rounded-full flex gap-1 w-fit border border-outline-variant/20">
+                            <button class="px-8 py-2.5 rounded-full font-label-md transition-all duration-300 bg-primary text-on-primary shadow-md" id="tab-reheat" onclick="switchTab('reheat')">Reheat</button>
+                            <button class="px-8 py-2.5 rounded-full font-label-md transition-all duration-300 text-on-surface-variant hover:bg-surface-container-high" id="tab-cook" onclick="switchTab('cook')">Cook</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl -z-0"></div>
+                <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-secondary-container/10 rounded-full blur-3xl -z-0"></div>
+            </section>
+
+            <div class="max-w-container-max mx-auto px-gutter space-y-16 pb-32">
+                <section id="categories-section">
+                    <div class="flex justify-between items-end mb-8">
+                        <div>
+                            <h3 class="font-headline-md text-headline-md text-on-background">Categories</h3>
+                            <p class="font-label-md text-label-md text-on-surface-variant">Browse by food type</p>
+                        </div>
+                        <button class="text-primary font-label-md hover:underline">View All</button>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                        <div class="group flex flex-col items-center justify-center p-6 bg-surface-container-lowest rounded-2xl border border-outline-variant/20 shadow-sm hover:shadow-md transition-all cursor-pointer" onclick="quickSearch('Jollof')">
+                            <div class="w-16 h-16 bg-secondary-container/20 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-primary text-3xl">restaurant</span>
+                            </div>
+                            <span class="font-label-md text-label-md text-on-surface text-center">Grains & Rice</span>
+                        </div>
+                        <div class="group flex flex-col items-center justify-center p-6 bg-surface-container-lowest rounded-2xl border border-outline-variant/20 shadow-sm hover:shadow-md transition-all cursor-pointer" onclick="quickSearch('Coffee')">
+                            <div class="w-16 h-16 bg-secondary-container/20 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-primary text-3xl">coffee</span>
+                            </div>
+                            <span class="font-label-md text-label-md text-on-surface text-center">Beverages</span>
+                        </div>
+                        <div class="group flex flex-col items-center justify-center p-6 bg-surface-container-lowest rounded-2xl border border-outline-variant/20 shadow-sm hover:shadow-md transition-all cursor-pointer" onclick="quickSearch('Chicken')">
+                            <div class="w-16 h-16 bg-secondary-container/20 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-primary text-3xl">set_meal</span>
+                            </div>
+                            <span class="font-label-md text-label-md text-on-surface text-center">Proteins</span>
+                        </div>
+                        <div class="group flex flex-col items-center justify-center p-6 bg-surface-container-lowest rounded-2xl border border-outline-variant/20 shadow-sm hover:shadow-md transition-all cursor-pointer" onclick="quickSearch('Oat')">
+                            <div class="w-16 h-16 bg-secondary-container/20 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-primary text-3xl">eco</span>
+                            </div>
+                            <span class="font-label-md text-label-md text-on-surface text-center">Breakfast</span>
+                        </div>
+                        <div class="group flex flex-col items-center justify-center p-6 bg-surface-container-lowest rounded-2xl border border-outline-variant/20 shadow-sm hover:shadow-md transition-all cursor-pointer" onclick="quickSearch('Pizza')">
+                            <div class="w-16 h-16 bg-secondary-container/20 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-primary text-3xl">local_pizza</span>
+                            </div>
+                            <span class="font-label-md text-label-md text-on-surface text-center">Comfort Food</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="flex justify-between items-end mb-8">
+                        <div>
+                            <h3 class="font-headline-md text-headline-md text-on-background">Popular Foods</h3>
+                            <p class="font-label-md text-label-md text-on-surface-variant">Recommended for you</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="md:col-span-2 md:row-span-2 relative group overflow-hidden rounded-3xl food-card-hover transition-all duration-300 cursor-pointer" onclick="quickSearch('Jollof Rice')">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://images.unsplash.com/photo-1613292443284-8d10ef9383fe?auto=format&fit=crop&w=800&q=80"/>
+                            <div class="absolute bottom-0 left-0 p-8 z-20 w-full">
+                                <span class="bg-primary text-on-primary px-3 py-1 rounded-full text-label-sm font-label-sm mb-3 inline-block">Popular Choice</span>
+                                <h4 class="font-headline-lg text-headline-lg text-white mb-2">Jollof Rice</h4>
+                                <div class="flex items-center gap-4 text-white/90 font-label-md">
+                                    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 3 mins</span>
+                                    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span> 4.9</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-surface-container-lowest rounded-3xl overflow-hidden food-card-hover transition-all duration-300 border border-outline-variant/10 cursor-pointer" onclick="quickSearch('Chicken')">
+                            <div class="relative h-48">
+                                <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=500&q=80"/>
+                                <button class="absolute top-4 right-4 bg-white/90 p-2 rounded-full text-primary hover:bg-primary hover:text-white transition-colors shadow-sm">
+                                    <span class="material-symbols-outlined">favorite</span>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h5 class="font-label-md text-on-background">Roasted Chicken</h5>
+                                    <span class="text-primary font-bold">8 min</span>
+                                </div>
+                                <p class="text-on-surface-variant font-label-sm line-clamp-2">Crispy skin and juicy, thoroughly cooked center guidelines.</p>
+                            </div>
+                        </div>
+                        <div class="bg-surface-container-lowest rounded-3xl overflow-hidden food-card-hover transition-all duration-300 border border-outline-variant/10 cursor-pointer" onclick="quickSearch('Oat')">
+                            <div class="relative h-48">
+                                <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1517686469429-8faf88b9f7af?auto=format&fit=crop&w=500&q=80"/>
+                                <button class="absolute top-4 right-4 bg-white/90 p-2 rounded-full text-primary hover:bg-primary hover:text-white transition-colors shadow-sm">
+                                    <span class="material-symbols-outlined">favorite</span>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h5 class="font-label-md text-on-background">Oatmeal</h5>
+                                    <span class="text-primary font-bold">1 min</span>
+                                </div>
+                                <p class="text-on-surface-variant font-label-sm line-clamp-2">Maintain creaminess and avoid standard dry morning porridge textures.</p>
+                            </div>
+                        </div>
+                        <div class="bg-surface-container-lowest rounded-3xl overflow-hidden food-card-hover transition-all duration-300 border border-outline-variant/10 cursor-pointer" onclick="quickSearch('Tea')">
+                            <div class="relative h-48">
+                                <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=500&q=80"/>
+                                <button class="absolute top-4 right-4 bg-white/90 p-2 rounded-full text-primary shadow-sm">
+                                    <span class="material-symbols-outlined">favorite</span>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h5 class="font-label-md text-on-background">Herbal Tea</h5>
+                                    <span class="text-primary font-bold">3 min</span>
+                                </div>
+                                <p class="text-on-surface-variant font-label-sm">Perfect steeping temperatures to prevent bitter notes.</p>
+                            </div>
+                        </div>
+                        <div class="bg-surface-container-lowest rounded-3xl overflow-hidden food-card-hover transition-all duration-300 border border-outline-variant/10 cursor-pointer" onclick="quickSearch('Coffee')">
+                            <div class="relative h-48">
+                                <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=500&q=80"/>
+                                <button class="absolute top-4 right-4 bg-white/90 p-2 rounded-full text-primary shadow-sm">
+                                    <span class="material-symbols-outlined">favorite</span>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h5 class="font-label-md text-on-background">Roasted Coffee</h5>
+                                    <span class="text-primary font-bold">4 min</span>
+                                </div>
+                                <p class="text-on-surface-variant font-label-sm">Reheat guidelines without scalding or ruining aromatic oils.</p>
+                            </div>
+                        </div>
+                        <div class="bg-surface-container-lowest rounded-3xl overflow-hidden food-card-hover transition-all duration-300 border border-outline-variant/10 cursor-pointer" onclick="quickSearch('Pizza')">
+                            <div class="relative h-48">
+                                <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80"/>
+                                <button class="absolute top-4 right-4 bg-white/90 p-2 rounded-full text-primary shadow-sm">
+                                    <span class="material-symbols-outlined">favorite</span>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h5 class="font-label-md text-on-background">Pizza</h5>
+                                    <span class="text-primary font-bold">2 min</span>
+                                </div>
+                                <p class="text-on-surface-variant font-label-sm">The skillet cover trick to get a perfectly crisp crust.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div id="search-view" class="hidden max-w-container-max mx-auto px-gutter pt-12 pb-32">
+            <h2 class="font-display-lg text-display-lg text-on-background mb-2">Search Guides</h2>
+            <p class="font-body-lg text-on-surface-variant mb-8">Explore accurate cooking and reheating instructions matching your query.</p>
+            
+            <div id="search-results-dynamic" class="w-full max-w-4xl mx-auto">
+                <div class="bg-surface-container-lowest rounded-3xl overflow-hidden border border-outline-variant/20 p-8 text-center text-on-surface-variant">
+                    <span class="material-symbols-outlined text-primary text-5xl mb-4">search_hands_free</span>
+                    <p class="font-body-lg">Please use the search bar inside the top navigation bar above to view complete reheating and cooking guidelines.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 md:hidden bg-surface-container-lowest shadow-[0_-4px_24px_rgba(255,140,0,0.05)] rounded-t-xl border-t border-outline-variant/10">
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 transition-colors" href="#home">
+            <span class="material-symbols-outlined">home</span>
+            <span class="font-label-sm text-label-sm mt-1">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container-high transition-colors" href="#categories">
+            <span class="material-symbols-outlined">category</span>
+            <span class="font-label-sm text-label-sm mt-1">Categories</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container-high transition-colors" href="#search">
+            <span class="material-symbols-outlined">search</span>
+            <span class="font-label-sm text-label-sm mt-1">Search</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container-high transition-colors" href="#favorites">
+            <span class="material-symbols-outlined">favorite</span>
+            <span class="font-label-sm text-label-sm mt-1">Favorites</span>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
